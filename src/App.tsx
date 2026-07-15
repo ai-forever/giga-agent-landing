@@ -1,3 +1,4 @@
+import { useEffect } from "react";
 import { Box, Cloud, Github, Server } from "lucide-react";
 import { DemoChat } from "./components/giga-demo/DemoChat";
 import { getTraceThreads } from "./components/giga-demo/utils";
@@ -43,14 +44,32 @@ const deployItems = [
   ["Approve flow", "Ручное подтверждение действий или автономные режимы для доверенных процессов."],
 ];
 
-const proofItems = [
-  ["Агентные возможности", "Исполнение кода в sandbox, MCP, Skills, плагины, RAG, память"],
-  ["Настраиваемые пространства", "Организации, группы пользователей, дополнительные каналы"],
-  ["Независимость", "Решение под лицензией MIT - разворачивайте на собственных серверах, конфигурируйте под нужды своей организации"],
-];
-
 export default function App() {
   const threads = getTraceThreads();
+
+  useEffect(() => {
+    const blocks = document.querySelectorAll<HTMLElement>(".scroll-reveal");
+
+    if (!("IntersectionObserver" in window)) {
+      blocks.forEach((block) => block.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15, rootMargin: "0px 0px -8%" },
+    );
+
+    blocks.forEach((block) => observer.observe(block));
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <>
@@ -107,25 +126,14 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section-band proof-band">
-          <div className="proof-grid" aria-label="Ключевые преимущества">
-            {proofItems.map(([title, text]) => (
-              <article className="proof-card" key={title}>
-                <h2>{title}</h2>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="section-band" id="core">
-          <div className="section-heading">
+          <div className="section-heading scroll-reveal">
             <p className="eyebrow">Возможности</p>
             <h2>Все, что нужно агенту, находится в одном конфигурируемом рабочем пространстве.</h2>
           </div>
           <div className="feature-grid">
             {features.map(([kicker, title, text]) => (
-              <article className="feature-card" key={kicker}>
+              <article className="feature-card scroll-reveal" key={kicker}>
                 <span className="card-kicker">{kicker}</span>
                 <h3>{title}</h3>
                 <p>{text}</p>
@@ -135,12 +143,12 @@ export default function App() {
         </section>
 
         <section className="section-band model-band" id="models">
-          <div className="section-heading">
+          <div className="section-heading scroll-reveal">
             <p className="eyebrow">Экосистема</p>
             <h2>Используйте инструменты, которые удобны вам.</h2>
           </div>
           <div className="model-layout">
-            <article className="provider-list integration-panel ecosystem-panel">
+            <article className="provider-list integration-panel ecosystem-panel scroll-reveal">
               <div className="ecosystem-strip" aria-label="Модельные провайдеры, коннекторы MCP и каналы">
                 {providers.map(({ name, src, className }) => (
                   <div className={`provider-logo ${className}`} key={name} aria-label={name} title={name}>
@@ -165,13 +173,13 @@ export default function App() {
         </section>
 
         <section className="section-band deploy-band" id="deploy">
-          <div className="section-heading">
+          <div className="section-heading scroll-reveal">
             <p className="eyebrow">Контроль</p>
             <h2>Инфраструктурные решения остаются на вашей стороне.</h2>
           </div>
           <div className="deploy-grid">
             {deployItems.map(([title, text]) => (
-              <article className="deploy-card" key={title}>
+              <article className="deploy-card scroll-reveal" key={title}>
                 <h3>{title}</h3>
                 <p>{text}</p>
               </article>
@@ -180,11 +188,11 @@ export default function App() {
         </section>
 
         <section className="section-band changelog-band" id="contact">
-          <div className="section-heading">
+          <div className="section-heading scroll-reveal">
             <p className="eyebrow">Запуск</p>
             <h2>Выбирайте удобный для вас способ развертывания.</h2>
           </div>
-          <div className="launch-panel">
+          <div className="launch-panel scroll-reveal">
             <div className="launch-commands" aria-label="Команды запуска">
               <div className="launch-tabs">
                 <input id="launch-tab-python" name="launch-tab" type="radio" defaultChecked />

@@ -57,9 +57,10 @@ type AddSubmenu = "documents" | "skills" | "connectors" | "modules" | null;
 interface InputAreaProps {
   message: string;
   onMessageChange: (message: string) => void;
+  showDeepResearch: boolean;
 }
 
-export function InputArea({ message, onMessageChange }: InputAreaProps) {
+export function InputArea({ message, onMessageChange, showDeepResearch }: InputAreaProps) {
   const addButtonRef = useRef<HTMLButtonElement>(null);
   const addMenuRef = useRef<HTMLDivElement>(null);
   const [autoApprove, setAutoApprove] = useState(true);
@@ -343,14 +344,15 @@ export function InputArea({ message, onMessageChange }: InputAreaProps) {
               </svg>
             </span>
             <span className="token-tooltip" id="token-usage-tooltip" role="tooltip">
-              23,7% — 31К из 131К токенов<br />
-              $0.015
+              23,7% — 31К из 131К токенов
             </span>
           </button>
-          <button className="ga-skill-pill" type="button" aria-expanded={toolsOpen} onClick={toggleTools}>
-            <ScanSearch size={15} />
-            <span>{skill}</span>
-          </button>
+          {showDeepResearch && (
+            <button className="ga-skill-pill" type="button" aria-expanded={toolsOpen} onClick={toggleTools}>
+              <ScanSearch size={15} />
+              <span>{skill}</span>
+            </button>
+          )}
           <button
             className="ga-model-pill"
             type="button"

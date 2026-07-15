@@ -160,7 +160,11 @@ export function DemoChat({ threads }: DemoChatProps) {
             </div>
           )}
         </div>
-        <InputArea message={draft} onMessageChange={setDraft} />
+        <InputArea
+          message={draft}
+          onMessageChange={setDraft}
+          showDeepResearch={selectedThread.title === "Дайджест новостей ИИ-агентов"}
+        />
       </div>
     </div>
   );
