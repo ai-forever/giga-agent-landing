@@ -12,10 +12,28 @@ const features = [
 ];
 
 const providers = [
-  ["GigaChat", "Нативная интеграция для корпоративных сценариев."],
-  ["DeepSeek", "Сильные reasoning-сценарии и coding flow."],
-  ["OpenAI-compatible", "Единый интерфейс для совместимых endpoints."],
-  ["Local models", "Развертывание рядом с чувствительными данными."],
+  { name: "GigaChat", src: "/assets/ecosystem/gigachat-horizontal.png", className: "gigachat" },
+  { name: "DeepSeek", src: "/assets/ecosystem/deepseek.png", className: "deepseek" },
+  { name: "OpenAI", src: "/assets/ecosystem/openai.svg", className: "openai" },
+];
+
+const integratedTools = [
+  { name: "Sentry", src: "/assets/ecosystem/sentry.png" },
+  { name: "Replicate", src: "/assets/ecosystem/replicate.png", className: "round-logo" },
+  { name: "VK", src: "/assets/ecosystem/vk.png" },
+  { name: "ВкусВилл", src: "/assets/ecosystem/vkusvill.png", className: "round-logo" },
+  { name: "Туту.ру", src: "/assets/ecosystem/tutu.png" },
+  { name: "Bitrix24", src: "/assets/ecosystem/bitrix24.png" },
+  { name: "GitHub", src: "/assets/ecosystem/github.svg" },
+  { name: "DeepWiki", src: "/assets/ecosystem/deepwiki.png" },
+  { name: "Context7", src: "/assets/ecosystem/context7.png", className: "round-logo" },
+  { name: "Excalidraw", src: "/assets/ecosystem/excalidraw.png", className: "round-logo" },
+  { name: "Hugging Face", src: "/assets/ecosystem/huggingface.png" },
+  { name: "Tavily Search", src: "/assets/ecosystem/tavily.png" },
+];
+
+const channels = [
+  { name: "Telegram", src: "/assets/ecosystem/telegram.svg" },
 ];
 
 const deployItems = [
@@ -118,24 +136,30 @@ export default function App() {
 
         <section className="section-band model-band" id="models">
           <div className="section-heading">
-            <p className="eyebrow">Модели</p>
-            <h2>Выбирайте модели под задачу, политику доступа и стоимость.</h2>
+            <p className="eyebrow">Экосистема</p>
+            <h2>Используйте инструменты, которые удобны вам.</h2>
           </div>
           <div className="model-layout">
-            <div className="provider-list">
-              {providers.map(([provider, text]) => (
-                <article className="provider-row" key={provider}>
-                  <strong>{provider}</strong>
-                  <span>{text}</span>
-                </article>
-              ))}
-            </div>
-            <article className="model-note">
-              <h3>Один интерфейс, разные backend-стратегии.</h3>
-              <p>
-                Можно сочетать корпоративный API, глобальные и локальные модели, не меняя
-                пользовательский сценарий и агентные инструкции.
-              </p>
+            <article className="provider-list integration-panel ecosystem-panel">
+              <div className="ecosystem-strip" aria-label="Модельные провайдеры, коннекторы MCP и каналы">
+                {providers.map(({ name, src, className }) => (
+                  <div className={`provider-logo ${className}`} key={name} aria-label={name} title={name}>
+                    <img src={src} alt={name} />
+                  </div>
+                ))}
+                {integratedTools.map(({ name, src, className }) => (
+                  <div className={`integration-item${className ? ` ${className}` : ""}`} key={name}>
+                    <img src={src} alt="" aria-hidden="true" />
+                    <span>{name}</span>
+                  </div>
+                ))}
+                {channels.map(({ name, src }) => (
+                  <div className="integration-item" key={name}>
+                    <img src={src} alt="" aria-hidden="true" />
+                    <span>{name}</span>
+                  </div>
+                ))}
+              </div>
             </article>
           </div>
         </section>
