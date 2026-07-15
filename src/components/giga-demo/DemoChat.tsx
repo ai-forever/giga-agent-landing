@@ -1,8 +1,8 @@
-import { ChevronDown, Files, Folder, FolderPlus, MoreHorizontal, User } from "lucide-react";
-import { useMemo, useState } from "react";
+import { ChevronDown, Files, FileSpreadsheet, Folder, FolderPlus, MoreHorizontal, User } from "lucide-react";
+import { useCallback, useMemo, useState } from "react";
 import { AgentRun } from "./AgentRun";
 import { InputArea } from "./InputArea";
-import type { TraceThreadSummary } from "./types";
+import type { TraceDemo, TraceMessage, TraceThreadSummary } from "./types";
 
 interface DemoChatProps {
   threads: TraceThreadSummary[];
@@ -10,12 +10,21 @@ interface DemoChatProps {
 
 export function DemoChat({ threads }: DemoChatProps) {
   const [playbackKey, setPlaybackKey] = useState(0);
+  const [draft, setDraft] = useState("");
+  const [showFollowUps, setShowFollowUps] = useState(false);
   const visibleThreads = useMemo(
     () => threads.filter((thread) => thread.messageCount > 0),
     [threads],
   );
   const projectThreadTitles = useMemo(
-    () => new Set(["Дайджест новостей ИИ-агентов", "Ключевая ставка и депозиты за 24 месяца"]),
+    () =>
+      new Set([
+        "EDA датасета с ценами в $1000",
+        "Анализ комментариев Сбера в VK",
+        "Дайджест новостей ИИ-агентов",
+        "Ключевая ставка и депозиты за 24 месяца",
+        "Выбор отпуска с картой и акциями Аэрофлота",
+      ]),
     [],
   );
   const projectThreads = useMemo(
@@ -30,17 +39,21 @@ export function DemoChat({ threads }: DemoChatProps) {
   const selectedThread =
     threads.find((thread) => thread.id === selectedId) ?? visibleThreads[0] ?? threads[0];
   const trace = selectedThread.trace;
+  const conversationTurns = useMemo(() => getConversationTurns(trace), [trace]);
 
   const selectThread = (threadId: string) => {
     setSelectedId(threadId);
+    setDraft("");
+    setShowFollowUps(false);
     setPlaybackKey((value) => value + 1);
   };
+  const showRecommendations = useCallback(() => setShowFollowUps(true), []);
 
   return (
     <div className="ga-window" aria-label="Интерактивный пример интерфейса GigaAgent">
       <aside className="ga-sidebar">
         <div className="ga-new-chat">
-          <img className="sidebar-logo" src="assets/gigachain_logo.svg" alt="" aria-hidden="true" />
+          <img className="sidebar-logo" src="/assets/gigachain_logo.svg" alt="" aria-hidden="true" />
           <span>Новый чат</span>
         </div>
         <div className="ga-sidebar-splitter" aria-hidden="true" />
@@ -91,21 +104,80 @@ export function DemoChat({ threads }: DemoChatProps) {
           <span className="ga-account-avatar" aria-hidden="true">
             <User size={16} />
           </span>
-          <span>codex@openai.com</span>
+          <span>user@example.com</span>
         </div>
       </aside>
 
       <div className="ga-chat">
         <div className="ga-message-stream" aria-live="polite">
-          <article className="ga-user-message">
-            <p>{trace.prompt}</p>
-          </article>
-          <article className="ga-assistant-message">
-            <AgentRun key={playbackKey} trace={trace} playbackKey={playbackKey} />
-          </article>
+          {conversationTurns.map((turn, index) => (
+            <div className="ga-conversation-turn" key={turn.user.index}>
+              <div className="ga-user-turn">
+                <article className="ga-user-message">
+                  <p>{turn.user.content}</p>
+                </article>
+                {turn.user.attachments?.map((attachment) => (
+                  <span className="ga-user-attachment" key={attachment.id ?? attachment.sandbox_path}>
+                    <span className="ga-user-attachment-icon" aria-hidden>
+                      <FileSpreadsheet size={18} />
+                    </span>
+                    <span className="ga-user-attachment-copy">
+                      <strong>{attachment.original_name ?? "Вложение"}</strong>
+                      <small>{formatFileMeta(attachment.original_name, attachment.size)}</small>
+                    </span>
+                  </span>
+                ))}
+              </div>
+              <article className="ga-assistant-message">
+                <AgentRun
+                  key={`${playbackKey}-${turn.user.index}`}
+                  trace={{ ...trace, prompt: turn.user.content, messages: turn.messages }}
+                  playbackKey={playbackKey}
+                  onPlaybackComplete={
+                    index === conversationTurns.length - 1 ? showRecommendations : undefined
+                  }
+                />
+              </article>
+            </div>
+          ))}
+          {showFollowUps && trace.followUps && trace.followUps.length > 0 && (
+            <div className="ga-follow-ups" aria-label="Рекомендации для продолжения">
+              {trace.followUps.map((recommendation) => (
+                <button type="button" key={recommendation} onClick={() => setDraft(recommendation)}>
+                  {recommendation}
+                </button>
+              ))}
+            </div>
+          )}
         </div>
-        <InputArea />
+        <InputArea message={draft} onMessageChange={setDraft} />
       </div>
     </div>
   );
+}
+
+interface ConversationTurn {
+  user: TraceMessage;
+  messages: TraceMessage[];
+}
+
+function getConversationTurns(trace: TraceDemo): ConversationTurn[] {
+  const turns: ConversationTurn[] = [];
+
+  for (const message of trace.messages) {
+    if (message.role === "user") {
+      turns.push({ user: message, messages: [] });
+    } else {
+      turns.at(-1)?.messages.push(message);
+    }
+  }
+
+  return turns;
+}
+
+function formatFileMeta(name?: string, bytes?: number) {
+  const extension = name?.split(".").at(-1)?.toUpperCase() ?? "ФАЙЛ";
+  if (!bytes) return extension;
+  const size = bytes < 1024 ? `${bytes} Б` : `${Math.round(bytes / 1024)} КБ`;
+  return `${extension} · ${size}`;
 }

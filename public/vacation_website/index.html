@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Куда дальше — карта отпуска</title>
+  <meta name="description" content="Интерактивная карта направлений, бюджеты, визы, сезоны и свежие публикации Аэрофлота.">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brandmark">↗</span> куда дальше</a><nav><a href="#map-section">Карта</a><a href="#offers">Аэрофлот</a><button id="savedBtn" class="saved">♡ Избранное <b id="savedCount">0</b></button></nav></header>
+<main>
+<section class="hero" id="map-section">
+  <div class="heroCopy"><p class="eyebrow">ВАШ СЛЕДУЮЩИЙ МАРШРУТ</p><h1>Мир ближе,<br><em>чем кажется</em></h1><p>Выберите настроение — мы покажем направление, сезон и честный ориентир по бюджету.</p>
+    <div class="filters" id="filters"><button class="active" data-filter="all">Все</button><button data-filter="beach">Море</button><button data-filter="culture">Города</button><button data-filter="nature">Природа</button><button data-filter="visa-free">Без визы</button></div>
+  </div>
+  <div class="mapWrap"><div id="map"></div><div class="mapHint">● Нажмите на точку, чтобы открыть маршрут</div></div>
+</section>
+<section class="ticker"><span>ЛЕТО 2026</span><span>•</span><span>12 НАПРАВЛЕНИЙ</span><span>•</span><span>БЮДЖЕТ ОТ 42 000 ₽</span><span>•</span><span>РОССИЯ В ЦЕНТРЕ</span></section>
+<section class="picks"><div class="sectionHead"><div><p class="eyebrow">ПОДБОРКА РЕДАКЦИИ</p><h2>Направления, которые<br>стоит сохранить</h2></div><p>Бюджет рассчитан на одного путешественника из Москвы: перелёт туда-обратно + 6 ночей, без учёта личных расходов.</p></div><div id="cards" class="cards"></div></section>
+<section id="offers" class="offers"><div class="sectionHead"><div><p class="eyebrow light">ИЗ ОФИЦИАЛЬНОЙ ГРУППЫ ВК</p><h2>Аэрофлот: свежие<br>публикации</h2></div><a class="vkLink" href="https://vk.com/aeroflot" target="_blank">Открыть группу ↗</a></div><div id="offerGrid" class="offerGrid"></div><p class="disclaimer">Тарифы и наличие меняются. Проверяйте итоговую стоимость на сайте перевозчика перед покупкой. Обновлено 14 июля 2026.</p></section>
+<section class="planner"><p class="eyebrow">НЕ ЗНАЕТЕ, С ЧЕГО НАЧАТЬ?</p><h2>Три вопроса —<br><em>одно направление</em></h2><button id="surpriseBtn">Удивите меня ↗</button></section>
+</main>
+<div id="modal" class="modal" aria-hidden="true"><div class="backdrop" data-close></div><article class="modalCard"><button class="close" data-close>×</button><div id="modalContent"></div></article></div>
+<footer><a class="brand" href="#"><span class="brandmark">↗</span> куда дальше</a><p>Планируйте вдохновенно. Проверяйте внимательно.</p><p>© 2026</p></footer>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script><script src="app.js"></script>
+</body></html>

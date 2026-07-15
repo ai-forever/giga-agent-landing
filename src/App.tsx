@@ -38,7 +38,7 @@ export default function App() {
     <>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="GigaAgent">
-          <img src="assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
+          <img src="/assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
         </a>
         <nav className="header-nav" aria-label="Основная навигация">
           <a href="#core">Возможности</a>
@@ -233,7 +233,7 @@ export default function App() {
       </main>
 
       <footer className="site-footer">
-        <img src="assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
+        <img src="/assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
         <div className="footer-links">
           <a href="https://trashchenkov.github.io/giga_agent/">Документация</a>
           <a href="https://github.com/ai-forever/giga_agent">GitHub</a>

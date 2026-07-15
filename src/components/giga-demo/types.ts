@@ -40,6 +40,7 @@ export interface TraceDemo {
   elapsed: string;
   messages: TraceMessage[];
   missing: string[];
+  followUps?: string[];
 }
 
 export interface TraceThreadSummary {

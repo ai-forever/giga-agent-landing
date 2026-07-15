@@ -1,5 +1,5 @@
 import { ChevronRight } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { AssistantText, Message, ReasoningText } from "./Message";
 import { ToolCallsList } from "./ToolCallsList";
 import type { TraceDemo, TraceRunStep } from "./types";
@@ -8,17 +8,51 @@ import { getRunSteps } from "./utils";
 interface AgentRunProps {
   trace: TraceDemo;
   playbackKey: number;
+  onPlaybackComplete?: () => void;
 }
 
-export function AgentRun({ trace, playbackKey }: AgentRunProps) {
+export function AgentRun({ trace, playbackKey, onPlaybackComplete }: AgentRunProps) {
+  const listRef = useRef<HTMLDivElement>(null);
   const steps = useMemo(() => getRunSteps(trace), [trace]);
   const groups = useMemo(() => getRunGroups(steps), [steps]);
   const finalSteps = useMemo(() => steps.filter((step) => step.toolCalls.length === 0), [steps]);
   const totalBlocks = groups.length + finalSteps.length;
   const visibleBlocks = useBlockReplay(totalBlocks, playbackKey);
 
+  useEffect(() => {
+    let frame = window.requestAnimationFrame(() => {
+      const stream = listRef.current?.closest<HTMLElement>(".ga-message-stream");
+      if (!stream) return;
+
+      const start = stream.scrollTop;
+      const target = stream.scrollHeight - stream.clientHeight;
+      const distance = target - start;
+      if (distance <= 1) return;
+
+      const duration = Math.min(2400, Math.max(650, distance / 0.45));
+      const startedAt = performance.now();
+
+      const scroll = (now: number) => {
+        const progress = Math.min((now - startedAt) / duration, 1);
+        const eased =
+          progress < 0.5
+            ? 4 * progress ** 3
+            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+        stream.scrollTop = start + distance * eased;
+        if (progress < 1) frame = window.requestAnimationFrame(scroll);
+      };
+
+      frame = window.requestAnimationFrame(scroll);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [visibleBlocks]);
+
+  useEffect(() => {
+    if (totalBlocks > 0 && visibleBlocks >= totalBlocks) onPlaybackComplete?.();
+  }, [onPlaybackComplete, totalBlocks, visibleBlocks]);
+
   return (
-    <div className="ga-agent-run-list" data-playback={playbackKey}>
+    <div ref={listRef} className="ga-agent-run-list" data-playback={playbackKey}>
       {groups.slice(0, visibleBlocks).map((group, index) => (
         <RunSection key={`${playbackKey}-${index}`} group={group} initiallyExpanded />
       ))}
@@ -31,7 +65,7 @@ export function AgentRun({ trace, playbackKey }: AgentRunProps) {
   );
 }
 
-const BLOCK_REPLAY_INTERVAL_MS = 520;
+const BLOCK_REPLAY_INTERVAL_MS = 850;
 
 function useBlockReplay(totalBlocks: number, playbackKey: number) {
   const [visibleBlocks, setVisibleBlocks] = useState(totalBlocks > 0 ? 1 : 0);
@@ -127,6 +161,6 @@ function getRunGroups(steps: TraceRunStep[]): RunGroup[] {
   return [
     { steps: toolSteps.slice(0, 1), elapsed: "22 сек" },
     { steps: toolSteps.slice(1, 3), elapsed: "34 сек" },
-    { steps: toolSteps.slice(3, 4), elapsed: "9 сек" },
+    { steps: toolSteps.slice(3), elapsed: "9 сек" },
   ].filter((group) => group.steps.length > 0);
 }
