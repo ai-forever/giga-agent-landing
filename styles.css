@@ -2370,8 +2370,8 @@ h1 {
 }
 
 .section-heading {
-  max-width: 820px;
-  margin-bottom: 34px;
+  max-width: 1240px;
+  margin: 0 auto 34px;
 }
 
 .section-heading h2 {
@@ -2545,9 +2545,9 @@ h1 {
 
 .site-footer {
   display: grid;
-  grid-template-columns: minmax(150px, 220px) 1fr;
+  grid-template-columns: 1fr auto 1fr;
   gap: 28px;
-  align-items: start;
+  align-items: center;
   border-top: 1px solid var(--line);
   padding: 34px clamp(20px, 5vw, 72px);
   background: var(--panel);
@@ -2556,6 +2556,7 @@ h1 {
 .footer-links {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 14px 20px;
   color: var(--muted);
   font-size: 14px;
@@ -2564,6 +2565,14 @@ h1 {
 .footer-links a {
   color: var(--ink);
   font-weight: 720;
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  color: var(--muted);
+  font-size: 14px;
 }
 
 @media (max-width: 1160px) {
@@ -3962,7 +3971,6 @@ section.hero .ga-window .ga-project-context {
   align-items: center;
   gap: 7px;
   width: auto;
-  max-width: 92px;
   padding: 0 4px;
   color: hsl(0 0% 66%);
   font-size: 13px;
@@ -4353,12 +4361,17 @@ body::before {
 }
 
 .site-header {
-  grid-template-columns: minmax(140px, 190px) 1fr auto;
+  grid-template-columns: 1fr auto 1fr;
   min-height: 76px;
+  padding-inline: max(clamp(18px, 5vw, 72px), calc((100% - 1240px) / 2));
   border-bottom: 1px solid var(--line-soft);
   background: rgba(7, 8, 9, 0.62);
   box-shadow: 0 18px 70px rgba(0, 0, 0, 0.22);
   backdrop-filter: blur(22px) saturate(1.35);
+}
+
+.site-header .header-link {
+  justify-self: end;
 }
 
 .brand img,
@@ -4395,7 +4408,7 @@ body::before {
   display: inline-flex;
   align-items: center;
   min-height: 32px;
-  padding: 0;
+  padding: 0 10px;
   color: inherit;
   font-size: 13px;
   font-weight: 720;
@@ -4634,6 +4647,8 @@ h1 {
 
 .feature-grid {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1240px;
+  margin: 0 auto;
 }
 
 .feature-card,
@@ -4661,6 +4676,7 @@ h1 {
 
 .model-layout {
   max-width: 1240px;
+  margin: 0 auto;
 }
 
 .provider-list {
@@ -4683,6 +4699,7 @@ h1 {
 
 .deploy-grid {
   max-width: 1240px;
+  margin: 0 auto;
 }
 
 .changelog-band {
@@ -4696,7 +4713,8 @@ h1 {
   grid-template-columns: minmax(320px, 0.42fr) minmax(0, 1fr);
   gap: clamp(22px, 3vw, 38px);
   align-items: stretch;
-  max-width: 980px;
+  max-width: 1240px;
+  margin: 0 auto;
   border-radius: 12px;
   padding: clamp(18px, 2.4vw, 28px);
 }
@@ -4868,7 +4886,7 @@ h1 {
 }
 
 .command-up {
-  --characters: 7;
+  --characters: 8;
   animation-delay: 1.15s, 0s;
 }
 
@@ -4940,7 +4958,7 @@ h1 {
 
 @keyframes typeCommand {
   to {
-    width: calc(var(--characters) * 1ch);
+    width: calc(var(--characters) * 1ch + 3px);
   }
 }
 

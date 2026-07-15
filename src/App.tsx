@@ -57,7 +57,7 @@ export default function App() {
           <div className="hero-copy">
             <p className="eyebrow">Сделано в GigaChain</p>
             <h1>
-              <span className="hero-brand-gradient">GigaAgent</span> - универсальный агент для вашего бизнеса
+              <span className="hero-brand-gradient">GigaAgent</span> - универсальный агент для вашей команды
             </h1>
             <div className="hero-meta">
               <p className="hero-lead">
@@ -235,8 +235,10 @@ export default function App() {
       <footer className="site-footer">
         <img src="/assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
         <div className="footer-links">
-          <a href="https://trashchenkov.github.io/giga_agent/">Документация</a>
-          <a href="https://github.com/ai-forever/giga_agent">GitHub</a>
+          <div className="footer-meta">
+            <span>MIT License</span>
+            <span>© 2026 GigaChain</span>
+          </div>
         </div>
       </footer>
     </>
