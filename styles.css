@@ -2823,6 +2823,7 @@ h1 {
   font-size: 15px;
   font-weight: 560;
   line-height: 1.55;
+  white-space: pre-wrap;
 }
 
 .ga-user-attachment {

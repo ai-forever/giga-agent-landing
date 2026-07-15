@@ -7,19 +7,22 @@ import { getRunSteps } from "./utils";
 
 interface AgentRunProps {
   trace: TraceDemo;
+  animate: boolean;
   playbackKey: number;
   onPlaybackComplete?: () => void;
 }
 
-export function AgentRun({ trace, playbackKey, onPlaybackComplete }: AgentRunProps) {
+export function AgentRun({ trace, animate, playbackKey, onPlaybackComplete }: AgentRunProps) {
   const listRef = useRef<HTMLDivElement>(null);
   const steps = useMemo(() => getRunSteps(trace), [trace]);
   const groups = useMemo(() => getRunGroups(steps), [steps]);
   const finalSteps = useMemo(() => steps.filter((step) => step.toolCalls.length === 0), [steps]);
   const totalBlocks = groups.length + finalSteps.length;
-  const visibleBlocks = useBlockReplay(totalBlocks, playbackKey);
+  const visibleBlocks = useBlockReplay(totalBlocks, playbackKey, animate);
 
   useEffect(() => {
+    if (!animate) return;
+
     let frame = window.requestAnimationFrame(() => {
       const stream = listRef.current?.closest<HTMLElement>(".ga-message-stream");
       if (!stream) return;
@@ -45,7 +48,7 @@ export function AgentRun({ trace, playbackKey, onPlaybackComplete }: AgentRunPro
       frame = window.requestAnimationFrame(scroll);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [visibleBlocks]);
+  }, [animate, visibleBlocks]);
 
   useEffect(() => {
     if (totalBlocks > 0 && visibleBlocks >= totalBlocks) onPlaybackComplete?.();
@@ -67,20 +70,20 @@ export function AgentRun({ trace, playbackKey, onPlaybackComplete }: AgentRunPro
 
 const BLOCK_REPLAY_INTERVAL_MS = 850;
 
-function useBlockReplay(totalBlocks: number, playbackKey: number) {
-  const [visibleBlocks, setVisibleBlocks] = useState(totalBlocks > 0 ? 1 : 0);
+function useBlockReplay(totalBlocks: number, playbackKey: number, animate: boolean) {
+  const [visibleBlocks, setVisibleBlocks] = useState(animate && totalBlocks > 0 ? 1 : totalBlocks);
 
   useEffect(() => {
-    setVisibleBlocks(totalBlocks > 0 ? 1 : 0);
-  }, [playbackKey, totalBlocks]);
+    setVisibleBlocks(animate && totalBlocks > 0 ? 1 : totalBlocks);
+  }, [animate, playbackKey, totalBlocks]);
 
   useEffect(() => {
-    if (visibleBlocks >= totalBlocks) return;
+    if (!animate || visibleBlocks >= totalBlocks) return;
     const timer = window.setTimeout(() => {
       setVisibleBlocks((value) => Math.min(value + 1, totalBlocks));
     }, BLOCK_REPLAY_INTERVAL_MS);
     return () => window.clearTimeout(timer);
-  }, [totalBlocks, visibleBlocks]);
+  }, [animate, totalBlocks, visibleBlocks]);
 
   return visibleBlocks;
 }

@@ -12,6 +12,7 @@ export function DemoChat({ threads }: DemoChatProps) {
   const [playbackKey, setPlaybackKey] = useState(0);
   const [draft, setDraft] = useState("");
   const [showFollowUps, setShowFollowUps] = useState(false);
+  const [visibleTurnCount, setVisibleTurnCount] = useState(Number.MAX_SAFE_INTEGER);
   const visibleThreads = useMemo(
     () => threads.filter((thread) => thread.messageCount > 0),
     [threads],
@@ -40,14 +41,18 @@ export function DemoChat({ threads }: DemoChatProps) {
     threads.find((thread) => thread.id === selectedId) ?? visibleThreads[0] ?? threads[0];
   const trace = selectedThread.trace;
   const conversationTurns = useMemo(() => getConversationTurns(trace), [trace]);
+  const animatePlayback = selectedThread.id !== visibleThreads[0]?.id;
+  const displayedTurns = conversationTurns.slice(0, visibleTurnCount);
 
   const selectThread = (threadId: string) => {
     setSelectedId(threadId);
     setDraft("");
     setShowFollowUps(false);
+    setVisibleTurnCount(threadId === visibleThreads[0]?.id ? Number.MAX_SAFE_INTEGER : 1);
     setPlaybackKey((value) => value + 1);
   };
   const showRecommendations = useCallback(() => setShowFollowUps(true), []);
+  const showNextTurn = useCallback(() => setVisibleTurnCount((count) => count + 1), []);
 
   return (
     <div className="ga-window" aria-label="Интерактивный пример интерфейса GigaAgent">
@@ -110,7 +115,7 @@ export function DemoChat({ threads }: DemoChatProps) {
 
       <div className="ga-chat">
         <div className="ga-message-stream" aria-live="polite">
-          {conversationTurns.map((turn, index) => (
+          {displayedTurns.map((turn, index) => (
             <div className="ga-conversation-turn" key={turn.user.index}>
               <div className="ga-user-turn">
                 <article className="ga-user-message">
@@ -132,9 +137,14 @@ export function DemoChat({ threads }: DemoChatProps) {
                 <AgentRun
                   key={`${playbackKey}-${turn.user.index}`}
                   trace={{ ...trace, prompt: turn.user.content, messages: turn.messages }}
+                  animate={animatePlayback}
                   playbackKey={playbackKey}
                   onPlaybackComplete={
-                    index === conversationTurns.length - 1 ? showRecommendations : undefined
+                    index === displayedTurns.length - 1
+                      ? index === conversationTurns.length - 1
+                        ? showRecommendations
+                        : showNextTurn
+                      : undefined
                   }
                 />
               </article>
