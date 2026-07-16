@@ -2375,6 +2375,10 @@ h1 {
   margin: 0 auto 34px;
 }
 
+.model-band .section-heading {
+  margin-bottom: clamp(22px, 2.5vw, 30px);
+}
+
 .section-heading h2 {
   margin-bottom: 0;
   font-size: clamp(32px, 4vw, 54px);
@@ -4371,9 +4375,13 @@ body::before {
   backdrop-filter: blur(22px) saturate(1.35);
 }
 
-.site-header .header-link {
+.site-header .header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   justify-self: end;
 }
+
 
 .brand img,
 .site-footer img {
@@ -4711,7 +4719,7 @@ h1 {
 
 .launch-panel {
   display: grid;
-  grid-template-columns: minmax(320px, 0.42fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: clamp(22px, 3vw, 38px);
   align-items: stretch;
   max-width: 1240px;
@@ -4778,7 +4786,8 @@ h1 {
   color: #ffffff;
 }
 
-#launch-tab-python:checked ~ .launch-tab-list label[for="launch-tab-python"],
+#launch-tab-curl:checked ~ .launch-tab-list label[for="launch-tab-curl"],
+#launch-tab-uv:checked ~ .launch-tab-list label[for="launch-tab-uv"],
 #launch-tab-compose:checked ~ .launch-tab-list label[for="launch-tab-compose"] {
   border-color: rgba(255, 154, 127, 0.5);
   background: rgba(255, 154, 127, 0.12);
@@ -4795,7 +4804,8 @@ h1 {
   display: none;
 }
 
-#launch-tab-python:checked ~ .launch-tab-panels .panel-python,
+#launch-tab-curl:checked ~ .launch-tab-panels .panel-curl,
+#launch-tab-uv:checked ~ .launch-tab-panels .panel-uv,
 #launch-tab-compose:checked ~ .launch-tab-panels .panel-compose {
   display: grid;
 }
@@ -4889,6 +4899,62 @@ h1 {
 .command-up {
   --characters: 8;
   animation-delay: 1.15s, 0s;
+}
+
+#launch-tab-curl:checked ~ .launch-tab-panels .panel-curl {
+  align-content: start;
+  align-self: stretch;
+  gap: 12px;
+}
+
+.panel-curl .terminal-window {
+  min-height: auto;
+}
+
+.launch-note {
+  margin: 0;
+  padding-left: 17px;
+  color: #585f67;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.terminal-command {
+  display: inline-block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.terminal-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  margin-left: auto;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #cbd3da;
+  cursor: pointer;
+  transition:
+    background 0.16s ease,
+    border-color 0.16s ease,
+    color 0.16s ease;
+}
+
+.terminal-copy:hover {
+  border-color: rgba(255, 154, 127, 0.4);
+  background: rgba(255, 154, 127, 0.12);
+  color: #ffffff;
+}
+
+.terminal-copy.is-copied {
+  border-color: rgba(102, 224, 194, 0.5);
+  background: rgba(102, 224, 194, 0.16);
+  color: #66e0c2;
 }
 
 .launch-panel p {
@@ -5249,7 +5315,8 @@ section.hero .ga-window .ga-connectors-submenu {
 }
 
 .integration-panel {
-  padding: clamp(22px, 3vw, 34px);
+  margin-top: 0;
+  padding: clamp(16px, 2.4vw, 28px);
 }
 
 .ecosystem-panel {
@@ -5266,6 +5333,7 @@ section.hero .ga-window .ga-connectors-submenu {
   display: flex;
   align-items: center;
   justify-content: center;
+  gap: 9px;
   min-height: 58px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
@@ -5293,6 +5361,12 @@ section.hero .ga-window .ga-connectors-submenu {
 
 .provider-logo.openai img {
   filter: invert(1);
+}
+
+.provider-logo span {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 
 .integration-item {

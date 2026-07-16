@@ -1,7 +1,44 @@
-import { useEffect } from "react";
-import { Box, Cloud, Github, Server } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Box, Check, Cloud, Copy, Github, Server } from "lucide-react";
 import { DemoChat } from "./components/giga-demo/DemoChat";
 import { getTraceThreads } from "./components/giga-demo/utils";
+
+function CopyButton({ command }: { command: string }) {
+  const [copied, setCopied] = useState(false);
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(command);
+    } catch {
+      const textarea = document.createElement("textarea");
+      textarea.value = command;
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textarea);
+    }
+    setCopied(true);
+    window.setTimeout(() => setCopied(false), 1600);
+  };
+
+  return (
+    <button
+      type="button"
+      className={`terminal-copy${copied ? " is-copied" : ""}`}
+      onClick={handleCopy}
+      aria-label={copied ? "Скопировано" : "Скопировать команду"}
+      title={copied ? "Скопировано" : "Скопировать"}
+    >
+      {copied ? (
+        <Check aria-hidden="true" size={15} strokeWidth={2.4} />
+      ) : (
+        <Copy aria-hidden="true" size={15} strokeWidth={2.2} />
+      )}
+    </button>
+  );
+}
 
 const features = [
   ["01", "Исследования с источниками", "Агент планирует поиск, читает материалы, проверяет выводы и собирает отчет с цитатами."],
@@ -14,8 +51,8 @@ const features = [
 
 const providers = [
   { name: "GigaChat", src: "/assets/ecosystem/gigachat-horizontal.png", className: "gigachat" },
-  { name: "DeepSeek", src: "/assets/ecosystem/deepseek.png", className: "deepseek" },
-  { name: "OpenAI", src: "/assets/ecosystem/openai.svg", className: "openai" },
+  { name: "DeepSeek", src: "/assets/ecosystem/deepseek.png", className: "deepseek", showName: true },
+  { name: "OpenAI", src: "/assets/ecosystem/openai.svg", className: "openai", showName: true },
 ];
 
 const integratedTools = [
@@ -78,15 +115,20 @@ export default function App() {
           <img src="/assets/dark_theme_GigaAgent.svg" alt="GigaAgent" />
         </a>
         <nav className="header-nav" aria-label="Основная навигация">
-          <a href="#core">Возможности</a>
-          <a href="#models">Модели</a>
-          <a href="#deploy">Контроль</a>
           <a href="#contact">Запуск</a>
+          <a href="#core">Возможности</a>
+          <a href="#models">Интеграции</a>
+          <a href="#deploy">Безопасность</a>
         </nav>
-        <a className="header-link" href="https://github.com/ai-forever/giga_agent">
-          <Github aria-hidden="true" size={18} strokeWidth={2.2} />
-          GitHub
-        </a>
+        <div className="header-actions">
+          <a className="header-link docs" href="https://trashchenkov.github.io/giga_agent/">
+            Документация
+          </a>
+          <a className="header-link" href="https://github.com/ai-forever/giga_agent">
+            <Github aria-hidden="true" size={18} strokeWidth={2.2} />
+            GitHub
+          </a>
+        </div>
       </header>
 
       <main id="top">
@@ -105,12 +147,8 @@ export default function App() {
                 <a className="button primary" href="https://trashchenkov.github.io/giga_agent/">
                   Документация
                 </a>
-                <a className="button secondary" href="#core">
-                  Возможности
-                </a>
-                <a className="button tertiary" href="https://github.com/ai-forever/giga_agent">
-                  <Github aria-hidden="true" size={18} strokeWidth={2.2} />
-                  Github
+                <a className="button secondary" href="#contact">
+                  Быстрый старт
                 </a>
               </div>
             </div>
@@ -126,67 +164,6 @@ export default function App() {
           </div>
         </section>
 
-        <section className="section-band" id="core">
-          <div className="section-heading scroll-reveal">
-            <p className="eyebrow">Возможности</p>
-            <h2>Все, что нужно агенту, находится в одном конфигурируемом рабочем пространстве.</h2>
-          </div>
-          <div className="feature-grid">
-            {features.map(([kicker, title, text]) => (
-              <article className="feature-card scroll-reveal" key={kicker}>
-                <span className="card-kicker">{kicker}</span>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        <section className="section-band model-band" id="models">
-          <div className="section-heading scroll-reveal">
-            <p className="eyebrow">Экосистема</p>
-            <h2>Используйте инструменты, которые удобны вам.</h2>
-          </div>
-          <div className="model-layout">
-            <article className="provider-list integration-panel ecosystem-panel scroll-reveal">
-              <div className="ecosystem-strip" aria-label="Модельные провайдеры, коннекторы MCP и каналы">
-                {providers.map(({ name, src, className }) => (
-                  <div className={`provider-logo ${className}`} key={name} aria-label={name} title={name}>
-                    <img src={src} alt={name} />
-                  </div>
-                ))}
-                {integratedTools.map(({ name, src, className }) => (
-                  <div className={`integration-item${className ? ` ${className}` : ""}`} key={name}>
-                    <img src={src} alt="" aria-hidden="true" />
-                    <span>{name}</span>
-                  </div>
-                ))}
-                {channels.map(({ name, src }) => (
-                  <div className="integration-item" key={name}>
-                    <img src={src} alt="" aria-hidden="true" />
-                    <span>{name}</span>
-                  </div>
-                ))}
-              </div>
-            </article>
-          </div>
-        </section>
-
-        <section className="section-band deploy-band" id="deploy">
-          <div className="section-heading scroll-reveal">
-            <p className="eyebrow">Контроль</p>
-            <h2>Инфраструктурные решения остаются на вашей стороне.</h2>
-          </div>
-          <div className="deploy-grid">
-            {deployItems.map(([title, text]) => (
-              <article className="deploy-card scroll-reveal" key={title}>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section className="section-band changelog-band" id="contact">
           <div className="section-heading scroll-reveal">
             <p className="eyebrow">Запуск</p>
@@ -195,14 +172,35 @@ export default function App() {
           <div className="launch-panel scroll-reveal">
             <div className="launch-commands" aria-label="Команды запуска">
               <div className="launch-tabs">
-                <input id="launch-tab-python" name="launch-tab" type="radio" defaultChecked />
+                <input id="launch-tab-curl" name="launch-tab" type="radio" defaultChecked />
+                <input id="launch-tab-uv" name="launch-tab" type="radio" />
                 <input id="launch-tab-compose" name="launch-tab" type="radio" />
                 <div className="launch-tab-list" role="tablist" aria-label="Способ запуска">
-                  <label htmlFor="launch-tab-python">python package</label>
-                  <label htmlFor="launch-tab-compose">compose app</label>
+                  <label htmlFor="launch-tab-curl">curl</label>
+                  <label htmlFor="launch-tab-uv">uv</label>
+                  <label htmlFor="launch-tab-compose">compose</label>
                 </div>
                 <div className="launch-tab-panels">
-                  <div className="launch-tab-panel panel-python terminal-window">
+                  <div className="launch-tab-panel panel-curl">
+                    <div className="terminal-window">
+                      <div className="terminal-bar" aria-hidden="true">
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <code>
+                        <span className="terminal-prompt">$</span>
+                        <span className="terminal-command">curl -fsSL https://agent.giga.chat/install.sh | bash</span>
+                        <CopyButton command="curl -fsSL https://agent.giga.chat/install.sh | bash" />
+                      </code>
+                    </div>
+                    <p className="launch-note">
+                      По умолчанию скрипт использует uv и делает первичный запуск.
+                      <br />
+                      Для дальнейших запусков - giga_agent dev
+                    </p>
+                  </div>
+                  <div className="launch-tab-panel panel-uv terminal-window">
                     <div className="terminal-bar" aria-hidden="true">
                       <span />
                       <span />
@@ -211,10 +209,12 @@ export default function App() {
                     <code>
                       <span className="terminal-prompt">$</span>
                       <span className="terminal-typing command-add">uv add giga_agent</span>
+                      <CopyButton command="uv add giga_agent" />
                     </code>
                     <code>
                       <span className="terminal-prompt">$</span>
                       <span className="terminal-typing command-dev">uv run giga_agent dev</span>
+                      <CopyButton command="uv run giga_agent dev" />
                     </code>
                   </div>
                   <div className="launch-tab-panel panel-compose terminal-window">
@@ -226,10 +226,12 @@ export default function App() {
                     <code>
                       <span className="terminal-prompt">$</span>
                       <span className="terminal-typing command-build">make build</span>
+                      <CopyButton command="make build" />
                     </code>
                     <code>
                       <span className="terminal-prompt">$</span>
                       <span className="terminal-typing command-up">make up</span>
+                      <CopyButton command="make up" />
                     </code>
                   </div>
                 </div>
@@ -260,6 +262,68 @@ export default function App() {
                 </a>
               </div>
             </div>
+          </div>
+        </section>
+
+        <section className="section-band" id="core">
+          <div className="section-heading scroll-reveal">
+            <p className="eyebrow">Возможности</p>
+            <h2>Все, что нужно агенту, находится в одном конфигурируемом рабочем пространстве.</h2>
+          </div>
+          <div className="feature-grid">
+            {features.map(([kicker, title, text]) => (
+              <article className="feature-card scroll-reveal" key={kicker}>
+                <span className="card-kicker">{kicker}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section-band model-band" id="models">
+          <div className="section-heading scroll-reveal">
+            <p className="eyebrow">Интеграции</p>
+            <h2>Используйте инструменты, которые удобны вам.</h2>
+          </div>
+          <div className="model-layout">
+            <article className="provider-list integration-panel ecosystem-panel scroll-reveal">
+              <div className="ecosystem-strip" aria-label="Модельные провайдеры, коннекторы MCP и каналы">
+                {providers.map(({ name, src, className, showName }) => (
+                  <div className={`provider-logo ${className}`} key={name} aria-label={name} title={name}>
+                    <img src={src} alt={name} />
+                    {showName && <span>{name}</span>}
+                  </div>
+                ))}
+                {integratedTools.map(({ name, src, className }) => (
+                  <div className={`integration-item${className ? ` ${className}` : ""}`} key={name}>
+                    <img src={src} alt="" aria-hidden="true" />
+                    <span>{name}</span>
+                  </div>
+                ))}
+                {channels.map(({ name, src }) => (
+                  <div className="integration-item" key={name}>
+                    <img src={src} alt="" aria-hidden="true" />
+                    <span>{name}</span>
+                  </div>
+                ))}
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section className="section-band deploy-band" id="deploy">
+          <div className="section-heading scroll-reveal">
+            <p className="eyebrow">Безопасность</p>
+            <h2>Инфраструктурные решения остаются на вашей стороне.</h2>
+          </div>
+          <div className="deploy-grid">
+            {deployItems.map(([title, text]) => (
+              <article className="deploy-card scroll-reveal" key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
           </div>
         </section>
       </main>
