@@ -121,7 +121,7 @@ export default function App() {
           <a href="#deploy">Безопасность</a>
         </nav>
         <div className="header-actions">
-          <a className="header-link docs" href="https://trashchenkov.github.io/giga_agent/">
+          <a className="header-link docs" href="https://agent.giga.chat/docs">
             Документация
           </a>
           <a className="header-link" href="https://github.com/ai-forever/giga_agent">
@@ -144,7 +144,7 @@ export default function App() {
                 документами, аналитики данных, исследований, создания прототипов и личных нужд
               </p>
               <div className="hero-actions" aria-label="Основные действия">
-                <a className="button primary" href="https://trashchenkov.github.io/giga_agent/">
+                <a className="button primary" href="https://agent.giga.chat/docs">
                   Документация
                 </a>
                 <a className="button secondary" href="#contact">
