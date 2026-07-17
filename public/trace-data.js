@@ -1683,7 +1683,7 @@ window.TRACE_THREADS = [
         {
           "index": 20,
           "role": "assistant",
-          "content": "Сайт готов.\n\n### Реализовано\n- Интерактивная карта мира с Россией в центре.\n- 12 направлений с фильтрами.\n- Карточки с ориентировочным бюджетом.\n- Подробности: визы, сезон, перелёт, нюансы, плюсы и минусы.\n- Избранное с сохранением в браузере.\n- Случайный подбор направления.\n- Адаптивная мобильная версия.\n- Свежие публикации официальной группы Аэрофлота в VK.\n- Истёкшая акция явно помечена.\n- Ссылки на оригинальные публикации.\n\n### Файлы\n- [Открыть сайт](attachment:/Users/gigauser/work/giga_agent/backend/.giga_agent/local_jupyter/files/019f5fb7-e5eb-7890-89fc-59bb65fcce1f/index.html)\n- [Стили](attachment:/Users/gigauser/work/giga_agent/backend/.giga_agent/local_jupyter/files/019f5fb7-e5eb-7890-89fc-59bb65fcce1f/styles.css)\n- [Логика и данные](attachment:/Users/gigauser/work/giga_agent/backend/.giga_agent/local_jupyter/files/019f5fb7-e5eb-7890-89fc-59bb65fcce1f/app.js)\n\nJavaScript прошёл синтаксическую проверку, локальный сервер отвечает кодом `200`. Для карты, фотографий и шрифтов требуется интернет.",
+          "content": "Сайт готов.\n\n### Реализовано\n- Интерактивная карта мира с Россией в центре.\n- 12 направлений с фильтрами.\n- Карточки с ориентировочным бюджетом.\n- Подробности: визы, сезон, перелёт, нюансы, плюсы и минусы.\n- Избранное с сохранением в браузере.\n- Случайный подбор направления.\n- Адаптивная мобильная версия.\n- Свежие публикации официальной группы Аэрофлота в VK.\n- Истёкшая акция явно помечена.\n- Ссылки на оригинальные публикации.\n\n### Файлы\n- [Открыть сайт](https://agent.giga.chat/cases/vacation)\n- [Стили](attachment:/Users/gigauser/work/giga_agent/backend/.giga_agent/local_jupyter/files/019f5fb7-e5eb-7890-89fc-59bb65fcce1f/styles.css)\n- [Логика и данные](attachment:/Users/gigauser/work/giga_agent/backend/.giga_agent/local_jupyter/files/019f5fb7-e5eb-7890-89fc-59bb65fcce1f/app.js)\n\nJavaScript прошёл синтаксическую проверку, локальный сервер отвечает кодом `200`. Для карты, фотографий и шрифтов требуется интернет.",
           "reasoning": "",
           "toolCallId": "",
           "toolCalls": [],
@@ -1759,7 +1759,7 @@ window.TRACE_THREADS = [
         {
           "index": 26,
           "role": "assistant",
-          "content": "Сайт развёрнут и доступен по адресу:\n\n**[http://localhost:8765](/vacation_website/)**\n\nСервер отвечает кодом `200`.",
+          "content": "Сайт развёрнут и доступен по адресу:\n\n**[http://localhost:8765](https://agent.giga.chat/cases/vacation)**\n\nСервер отвечает кодом `200`.",
           "reasoning": "",
           "toolCallId": "",
           "toolCalls": [],

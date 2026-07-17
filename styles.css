@@ -4448,6 +4448,23 @@ body::before {
   background: rgba(255, 255, 255, 0.12);
 }
 
+.header-link.github {
+  border-color: #ffffff;
+  background: #ffffff;
+  color: #0d1117;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.header-link.github:hover {
+  background: #f0f0f0;
+}
+
+.header-link.github .github-mark {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+
 .section-band {
   padding: clamp(72px, 8vw, 112px) clamp(18px, 5vw, 72px);
 }

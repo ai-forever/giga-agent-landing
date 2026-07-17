@@ -124,8 +124,8 @@ export default function App() {
           <a className="header-link docs" href="https://agent.giga.chat/docs">
             Документация
           </a>
-          <a className="header-link" href="https://github.com/ai-forever/giga_agent">
-            <Github aria-hidden="true" size={18} strokeWidth={2.2} />
+          <a className="header-link github" href="https://github.com/ai-forever/giga_agent">
+            <img className="github-mark" src="/assets/github-mark.png" alt="" aria-hidden="true" />
             GitHub
           </a>
         </div>
