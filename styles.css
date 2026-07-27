@@ -2548,6 +2548,41 @@ h1 {
   font-weight: 700;
 }
 
+.access-band {
+  display: grid;
+  place-items: center;
+  padding-top: 0;
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+
+.access-cta {
+  display: flex;
+  justify-content: center;
+}
+
+.access-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 68px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: #ffffff;
+  color: #0f0f10;
+  padding: 0 44px;
+  font-size: 21px;
+  font-weight: 760;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.24);
+  transition: filter 0.18s ease, transform 0.18s ease;
+}
+
+.access-button:hover {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
 .site-footer {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -4467,6 +4502,15 @@ body::before {
 
 .section-band {
   padding: clamp(72px, 8vw, 112px) clamp(18px, 5vw, 72px);
+}
+
+.deploy-band {
+  padding-bottom: clamp(32px, 4vw, 52px);
+}
+
+.access-band {
+  padding-top: 0;
+  padding-bottom: clamp(32px, 4vw, 52px);
 }
 
 .hero {

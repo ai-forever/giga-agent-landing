@@ -326,6 +326,14 @@ export default function App() {
             ))}
           </div>
         </section>
+
+        <section className="section-band access-band" id="access">
+          <div className="access-cta scroll-reveal">
+            <a className="access-button" href="mailto:gigachain@sberbank.ru">
+              Получить доступ к закрытому демо
+            </a>
+          </div>
+        </section>
       </main>
 
       <footer className="site-footer">
